@@ -102,4 +102,4 @@ Finally, run Gazebo with our plugin (this must not be done with sudo):
 
 `gazebo --verbose -g ./libnrdf_gazebo_plugin.so -f <world_file>`
 
-You can use the sample world in the example folder (../example/darpa.world) which  loads a sample RNDF file from a Darpa Challenge and it also adds some houses and other models.
+You can use the sample world in the example folder (`../example/darpa.world`) which  loads a [sample Darpa file](https://bitbucket.org/JChoclin/rndf_gazebo_plugin/src/b587625d672a483342f9c59cab8260130cccecf4/example/darpa.rndf?at=master&fileviewer=file-view-default) from a Darpa Challenge and it also adds some houses and other models.
