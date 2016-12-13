@@ -2,7 +2,7 @@
 
 The project is currently composed of two main parts: the city generation program and a set of visualization and simulation tools. 
 
-The city generation program is used to build city models based on different sources (e.g. procedurally generating new cities or importing existing ones from OpenStetMaps) and to produce a set of output files that describe that city (at the time of this writing we are generating SDF and RNDF files). The program can be executed from the command line and the detailed installation instructions can be found in https://github.com/ekumenlabs/terminus/blob/master/README.md
+The city generation program is used to build city models based on different sources (e.g. procedurally generating new cities or importing existing ones from OpenStreetMaps) and to produce a set of output files that describe that city (at the time of this writing we are generating SDF and RNDF files). The program can be executed from the command line and the detailed installation instructions can be found in https://github.com/ekumenlabs/terminus/blob/master/README.md
 
 On the tools side we are working on stand-alone tools as well as plugins integrated with Gazebo to view road networks and simulate behavior. In particular we have:
 
