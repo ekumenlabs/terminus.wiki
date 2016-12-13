@@ -54,10 +54,52 @@ $ eog sample.svg
 
 **TODO**
 
-## Opening RNDF files in Gazebo
-
-**TODO**
-
 ## Opening SDF files that mix models and an RNDF file in Gazebo
 
-**TODO**
+### Docker container
+
+First you need to download the [rndf_gazebo_plugin](https://bitbucket.org/JChoclin/rndf_gazebo_plugin) repository into the same directory you have cloned the terminus respository. Next, you need docker installed into your computer compute, so follow the [respective installation guide](https://www.docker.com/products/overview) if you don't have it yet.
+
+Once you have docker on you machine, change directory:
+
+`cd terminus/docker/`
+
+And then compile your docker container. Detailed instructions can be found [here](https://github.com/ekumenlabs/terminus/blob/master/docker/README.md). We will continue this guide as if you have an Intel driver driver, but it's the same. The next step is to compile and run your image:
+
+`make gazebo-terminus-intel gazebo-terminus-intel`
+
+Perhaps, you don't have administrative privileges so you might use sudo. Your container should be compiled and be ready for excution.
+
+### Compiling Gazebo Plugin
+
+Create a build directory into the plugin folder:
+
+`cd rndf_gazebo_plugin`
+
+`mkdir build`
+
+Now, you can run the docker image built before to compile the plugin. Go to the docker directory:
+
+`cd terminus/docker`
+
+And run the script (here with Intel graphics driver):
+
+`./run_simulator gazebo-terminus-intel gazebo-terminus-intel`
+
+This will open the container and mount terminus and rndf_gazebo_plugin folders into your current directory. You can change directory to the build folder and follow the instructions from the [README](https://bitbucket.org/JChoclin/rndf_gazebo_plugin). The following steps are explained in detail in the previous link, so from the docker container :
+
+`cd rndf_gazebo_plugin/build`
+
+The following might be done with sudo:
+
+`cmake -DCMAKE_PREFIX_PATH=/tmp/manifold/build/ ..`
+
+`make -j4`
+
+### Running the plugin
+ 
+Finally, run Gazebo with our plugin (this must not be done with sudo):
+
+`gazebo --verbose -g ./libnrdf_gazebo_plugin.so -f <world_file>`
+
+You can use the sample world in the example folder (../example/darpa.world) which  loads a sample RNDF file from a Darpa Challenge and it also adds some houses and other models.
