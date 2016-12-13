@@ -14,8 +14,22 @@ On the tools side we are working on stand-alone tools as well as plugins integra
 
 ## Getting started
 
-- Follow the instructions in https://github.com/ekumenlabs/terminus#install-with-virtualenv. If the installation went ok you should be able to successfully run the tests (`./run_tests.sh`).
-- Run a minimal generator sample by doing `$ python terminus/run_generator.py --builder=SimpleCityBuilder`. This should have created a `city.rndf` file in the `generated_worlds` directory.
+- Follow the instructions in https://github.com/ekumenlabs/terminus#install-with-virtualenv. If the installation went ok you should be able to successfully run the tests
+```
+$ ./run_tests.sh
+```
+- Create a minimal city by using the simple city builder:
+```
+$ python terminus/run_generator.py --builder=SimpleCityBuilder
+```
+- The previous step should have created a `city.rndf` file in the `generated_worlds` directory.
 - Follow the instructions in https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer#how-to-compile-it to compile the RNDF visualization tool.
-- From the terminus root, run `tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf`. This should generate an SVG file for that RNDF in `tools/rndf_visualizer/build/` (you can open it by doing `eog tools/rndf_visualizer/build/sample.svg.`).
+- From the terminus root, run
+```
+$ tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf
+```
+- The previous step should have generated an SVG file for that RNDF in `tools/rndf_visualizer/build/`. You can open it by doing 
+```
+$ eog tools/rndf_visualizer/build/sample.svg.
+```
 
