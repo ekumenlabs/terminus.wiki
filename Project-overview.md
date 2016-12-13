@@ -1,0 +1,22 @@
+## General description
+
+The project is currently composed of two main parts: the city generation program and a set of visualization and simulation tools. 
+
+The city generation program is used to build city models based on different sources (e.g. procedurally generating new cities or importing existing ones from OpenStetMaps) and to produce a set of output files that describe that city (at the time of this writing we are generating SDF and RNDF files). The program can be executed from the command line and the detailed installation instructions can be found in https://github.com/ekumenlabs/terminus/blob/master/README.md
+
+On the tools side we are working on stand-alone tools as well as plugins integrated with Gazebo to view road networks and simulate behavior. In particular we have:
+
+- An RNDF checker / visualization tool that generates an SVG file depicting the road network and waypoint information. The tool and the installation instructions can be found in https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer.
+
+- A Gazebo plugin to render a street network based on an RNDF file. The plugin code can be found in https://bitbucket.org/JChoclin/rndf_gazebo_plugin. We also provide a docker image that builds on an edge Gazebo version together with our plugin that can be found in https://github.com/ekumenlabs/terminus/tree/master/docker (note: this is the recommended way to test the plugin).
+
+- A Gazebo plugin to move an object along a road network. This can be used to simulate other moving objects along the roads. For the time being the code of this plugin is also in https://bitbucket.org/JChoclin/rndf_gazebo_plugin, but we may split it in the future.
+
+## Getting started
+
+- Follow the instructions in https://github.com/ekumenlabs/terminus#install-with-virtualenv. If the installation went ok you should be able to successfully run the tests (`./run_tests.sh`).
+- Run a minimal generator sample by doing `$ python terminus/run_generator.py --builder=SimpleCityBuilder`. This should have created a `city.rndf` file in the `generated_worlds` directory.
+- Follow the instructions in https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer#how-to-compile-it to compile the RNDF visualization tool.
+- From the terminus root, run `tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf`. This should generate an SVG file for that RNDF in `tools/rndf_visualizer/build/` (you can open it by doing `eog tools/rndf_visualizer/build/sample.svg.`).
+- 
+
