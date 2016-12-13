@@ -64,11 +64,11 @@ Once you have docker on you machine, change directory:
 
 `cd terminus/docker/`
 
-And then compile your docker container. Detailed instructions can be found [here](https://github.com/ekumenlabs/terminus/blob/master/docker/README.md). We will continue this guide as if you have an Intel driver driver, but it's the same. The next step is to compile and run your image:
+And then compile your docker container. Detailed instructions can be found [here](https://github.com/ekumenlabs/terminus/blob/master/docker/README.md). We will continue this guide as if you have an Intel driver, but it's the same for NVidia driver. The next step is to compile and run your image:
 
 `make gazebo-terminus-intel gazebo-terminus-intel`
 
-Perhaps, you don't have administrative privileges so you might use sudo. Your container should be compiled and be ready for excution.
+If you don't have administrative privileges you might need to use sudo. Your container should be compiled and ready for execution.
 
 ### Compiling Gazebo Plugin
 
