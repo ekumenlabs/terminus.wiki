@@ -14,6 +14,8 @@ On the tools side we are working on stand-alone tools as well as plugins integra
 
 ## Getting started
 
+### Simple city generation and RNDF visualization
+
 - Follow the instructions in https://github.com/ekumenlabs/terminus#install-with-virtualenv. If the installation went ok you should be able to successfully run the tests
 ```
 $ ./run_tests.sh
@@ -30,6 +32,30 @@ $ tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf
 ```
 - The previous step should have generated an SVG file for that RNDF in `tools/rndf_visualizer/build/`. You can open it by doing 
 ```
-$ eog tools/rndf_visualizer/build/sample.svg.
+$ eog sample.svg.
 ```
 
+### Procedural city generation and RNDF visualization
+
+- We are now going to build the RNDF file for a pre-processed procedurally generated city. Assuming that the steps in the previous section went ok you can do:
+```
+$ python terminus/run_generator.py --builder=ProceduralCityBuilder --parameters verticesFilename=samples/sample_city_10km_squared/mycity polygonsFilename=samples/sample_city_10km_squared/mycity_polygons.txt
+```
+- This should have created a new `generated_worlds/city.rndf`. To visualize it run 
+```
+$ tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf 
+```
+and then 
+```
+$ eog sample.svg
+```
+
+### Open Street Map city generation and RNDF visualization
+
+**TODO**
+
+## Opening RNDF files in Gazebo
+
+**TODO**
+
+## Opening SDF files that mix models and an RNDF file in Gazebo
