@@ -6,7 +6,7 @@ The city generation program is used to build city models based on different sour
 
 On the tools side we are working on stand-alone tools as well as plugins integrated with Gazebo to view road networks and simulate behavior. In particular we have:
 
-- An RNDF checker / visualization tool that generates an SVG file depicting the road network and waypoint information. The tool and the installation instructions can be found in https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer.
+- A RNDF checker / visualization tool that generates an SVG file depicting the road network and waypoint information. The tool and the installation instructions can be found in https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer.
 
 - A Gazebo plugin to render a street network based on an RNDF file. The plugin code can be found in https://bitbucket.org/JChoclin/rndf_gazebo_plugin. We also provide a docker image that builds on an edge Gazebo version together with our plugin that can be found in https://github.com/ekumenlabs/terminus/tree/master/docker (note: this is the recommended way to test the plugin).
 
@@ -37,7 +37,7 @@ $ eog sample.svg.
 
 ### Procedural city generation and RNDF visualization
 
-- We are now going to build the RNDF file for a pre-processed procedurally generated city. Assuming that the steps in the previous section went ok you can do:
+- We are now going to build the RNDF file for a pre-processed procedurally generated city. Assuming that the steps in the previous section went OK you can do:
 ```
 $ python terminus/run_generator.py --builder=ProceduralCityBuilder --parameters verticesFilename=samples/sample_city_10km_squared/mycity polygonsFilename=samples/sample_city_10km_squared/mycity_polygons.txt
 ```
@@ -52,7 +52,18 @@ $ eog sample.svg
 
 ### Open Street Map city generation and RNDF visualization
 
-**TODO**
+ We are now going to build the RNDF file using an Open Street Map file. Firs, you'll need to got to [OSM's web ](http://www.openstreetmap.org/) and export a map area using the "Export" button on the top, save the .osm file to your home directory and the run the following command:
+```
+$ python terminus/run_generator.py --builder=OsmCityBuilder --parameters osm_map=/home/user/map.osm
+```
+- This should have created a new `generated_worlds/city.rndf`. To visualize it run 
+```
+$ tools/rndf_visualizer/build/rndf_visualizer -g generated_worlds/city.rndf 
+```
+and then 
+```
+$ eog sample.svg
+```
 
 ## Opening SDF files that mix models and an RNDF file in Gazebo
 
