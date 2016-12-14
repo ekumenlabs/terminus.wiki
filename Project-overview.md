@@ -52,7 +52,7 @@ $ eog sample.svg
 
 ### Open Street Map city generation and RNDF visualization
 
- We are now going to build the RNDF file using an Open Street Map file. Firs, you'll need to got to [OSM's web ](http://www.openstreetmap.org/) and export a map area using the "Export" button on the top, save the .osm file to your home directory and the run the following command:
+- We are now going to build the RNDF file using an Open Street Map file. Firs, you'll need to got to [OSM's web ](http://www.openstreetmap.org/) and export a map area using the "Export" button on the top, save the .osm file to your home directory and the run the following command:
 ```
 $ python terminus/run_generator.py --builder=OsmCityBuilder --parameters osm_map=/home/user/map.osm
 ```
