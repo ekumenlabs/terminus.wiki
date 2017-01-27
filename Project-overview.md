@@ -69,7 +69,7 @@ $ eog sample.svg
 
 ### Docker container
 
-First you need to download the [rndf_gazebo_plugin](https://bitbucket.org/JChoclin/rndf_gazebo_plugin) repository into the same directory you have cloned the terminus respository. Next, you need docker installed into your computer compute, so follow the [respective installation guide](https://www.docker.com/products/overview) if you don't have it yet.
+First you need to download the [rndf_gazebo_plugin](https://bitbucket.org/JChoclin/rndf_gazebo_plugin) repository into the same directory you have cloned the terminus respository. Next, you need docker installed into your computer, so follow the [respective installation guide](https://www.docker.com/products/overview) if you don't have it yet.
 
 Once you have docker on you machine, change directory:
 
@@ -77,7 +77,7 @@ Once you have docker on you machine, change directory:
 
 And then compile your docker container. Detailed instructions can be found [here](https://github.com/ekumenlabs/terminus/blob/master/docker/README.md). We will continue this guide as if you have an Intel driver, but it's the same for NVidia driver. The next step is to compile and run your image:
 
-`make gazebo-terminus-intel gazebo-terminus-intel`
+`make gazebo-terminus-intel`
 
 If you don't have administrative privileges you might need to use sudo. Your container should be compiled and ready for execution.
 
@@ -97,7 +97,7 @@ And run the script (here with Intel graphics driver):
 
 `./run_simulator gazebo-terminus-intel gazebo-terminus-intel`
 
-This will open the container and mount terminus and rndf_gazebo_plugin folders into your current directory. You can change directory to the build folder and follow the instructions from the [README](https://bitbucket.org/JChoclin/rndf_gazebo_plugin). The following steps are explained in detail in the previous link, so from the docker container :
+This will open the container and mount terminus and rndf_gazebo_plugin folder into your current directory. You can change directory to the build folder and follow the instructions from the [README](https://bitbucket.org/JChoclin/rndf_gazebo_plugin). The following steps are explained in detail in the previous link, so from the docker container:
 
 `cd rndf_gazebo_plugin/build`
 
@@ -107,10 +107,22 @@ The following might be done with sudo:
 
 `make -j4`
 
-### Running the plugin
+### Configuring environment inside docker:
+
+Add some GAZEBO environmental variables:
+
+`source /usr/share/gazebo-8/setup.sh`
+
+`export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/ws/rndf_gazebo_plugin/build/src/rndf_gazebo_plugin/`
+
+`export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:~/ws/rndf_gazebo_plugin/build/src/rndf_driver_plugin/`
+
+`export GAZEBO_RESOURCE_PATH=${GAZEBO_RESOURCE_PATH}:~/ws/rndf_gazebo_plugin/example/`
  
+### Run the plugin
+
 Finally, run Gazebo with our plugin (this must not be done with sudo):
 
-`gazebo --verbose -g ./libnrdf_gazebo_plugin.so -f <world_file>`
+`gazebo --verbose <world_file>`
 
-You can use the sample world in the example folder (`../example/darpa.world`) which  loads a [sample Darpa file](https://bitbucket.org/JChoclin/rndf_gazebo_plugin/src/b587625d672a483342f9c59cab8260130cccecf4/example/darpa.rndf?at=master&fileviewer=file-view-default) from a Darpa Challenge and it also adds some houses and other models.
+You can use the sample world in the example folder (`~/ws/rndf_gazebo_plugin/example/darpa.world`) which  loads a [sample Darpa file](https://bitbucket.org/JChoclin/rndf_gazebo_plugin/src/b587625d672a483342f9c59cab8260130cccecf4/example/darpa.rndf?at=master&fileviewer=file-view-default) from a Darpa Challenge and it also adds some houses and other models.
