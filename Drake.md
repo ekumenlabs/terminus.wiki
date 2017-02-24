@@ -24,7 +24,9 @@ You have to add the following lines to the BUILD file (just an example if we wan
 
 This is the output of `pkgconfig --cflags --libs ignition-math2`
 
-For more information, please check: https://bitbucket.org/ekumen/terminus-simulation/issues/82
+For more information, please check: https://bitbucket.org/ekumen/terminus-simulation/issues/82.
+
+For a full example, please see: https://github.com/ekumenlabs/drake/blob/manifold_integration/drake/examples/manifold_samples/BUILD
 
 ## Drake installation in Ubuntu 14.04
 
