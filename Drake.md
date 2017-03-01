@@ -46,3 +46,7 @@ bazel run drake/automotive:demo
 ```
 
 The commands above will compile the automotive tools into `/path/to/drake-distro/build/drake/automotive`. This part is compiled using CLANG, that’s why we installed it before.
+
+## Drake C++ API Docs
+
+Follow this [link](http://drake.mit.edu/doxygen_cxx/index.html#://) for the C++ API Docs. 
