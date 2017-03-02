@@ -49,11 +49,11 @@ The commands above will compile the automotive tools into `/path/to/drake-distro
 
 ## Compiling maliput tools only
 
-If you need to tweak maliput (e.g. a program in `utility`) there is no need to recompile the whole project. Just do:
+If you need to tweak maliput (e.g. a program in `utility`) there is no need to recompile the whole project. If you need to compile a single library you can do that by specifying it to bazel:
 
 ```
-$ cd /drake/automotive/maliput
-$ bazel build ...
+$ cd <drake-distro>
+$ bazel build drake/automotive/maliput/utility:yaml_to_obj
 ```
 
 
