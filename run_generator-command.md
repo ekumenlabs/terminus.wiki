@@ -25,7 +25,7 @@ drwxrwxr-x 9 andres andres  4096 abr  5 15:53 ../
 Even though the previous command generated two files to describe the road network of the city (one for the RNDF format and another for monolane), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get:
 
 - Statistics of the city being generated.
-- If the RNDF visualizer in this repo has been compiled (see (here)[https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer]) it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
+- If the RNDF visualizer in this repo has been compiled (see [here](https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer)), it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
 - If [Drake](https://github.com/RobotLocomotion/drake) has been compiled in your machine and you set up the `DRAKE_DISTRO` environment variable to point to its root path, the generator will run the `yaml_to_obj` tool to create an `obj` file representing the monolane road.
 
 To test this out now run:
