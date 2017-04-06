@@ -28,7 +28,7 @@ Even though the previous command generated two files to describe the road networ
 - If the RNDF visualizer in this repo has been compiled (see [here](https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer)), it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
 - If [Drake](https://github.com/RobotLocomotion/drake) has been compiled in your machine and you set up the `DRAKE_DISTRO` environment variable to point to its root path, the generator will run the `yaml_to_obj` tool to create an `obj` file representing the monolane road.
 
-To test this out now run:
+To test this out run:
 
 ```
 $ python terminus/run_generator.py --builder=SimpleCityBuilder --debug
