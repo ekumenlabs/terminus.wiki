@@ -65,5 +65,8 @@ drwxrwxr-x 9 andres andres    4096 abr  5 15:53 ../
 -rw-rw-r-- 1 andres andres   38246 abr  6 10:14 city.svg
 ```
 
+#### city.rndf
+
+[[images/SimpleCityRNDF.png]]
 
 
