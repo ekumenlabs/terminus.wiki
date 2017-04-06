@@ -1,4 +1,4 @@
-## `run_generator` ##
+## `run_generator`
 
 The `run_generator` command is the main entry point to the system. It allows to build a city model from a chosen source and generate a set of files to describe it. The only mandatory argument you need to provide to this command is the builder it should use to generate the city model. Below we tell the runner to use the `SimpleCityBuilder`:
 
