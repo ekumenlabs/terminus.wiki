@@ -22,11 +22,13 @@ drwxrwxr-x 9 andres andres  4096 abr  5 15:53 ../
 
 ### Using the `--debug` flag ###
 
-Even though the previous command generated two files to describe the road network of the city (one for the RNDF format and another for monolane), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get:
+Even though the previous command generated two files to describe the road network of the city (one for the RNDF format and another for monolane), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get<sup>1</sup>:
 
 - Statistics of the city being generated.
 - If the RNDF visualizer in this repo has been compiled (see [here](https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer)), it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
 - If [Drake](https://github.com/RobotLocomotion/drake) has been compiled in your machine and you set up the `DRAKE_DISTRO` environment variable to point to its root path, the generator will run the `yaml_to_obj` tool to create an `obj` file representing the monolane road.
+
+1: Please note that current `yaml_to_obj` tool has a restriction on the length of the segments that are valid and will fail for most of the generated files. See [this issue](https://github.com/RobotLocomotion/drake/issues/5745) for more information (As a workaround you can just comment [this line](https://github.com/RobotLocomotion/drake/blob/master/drake/automotive/maliput/utility/generate_obj.cc#L413))
 
 To test this out run:
 
