@@ -79,10 +79,8 @@ drwxrwxr-x 9 andres andres    4096 abr  7 09:49 ../
 [[images/SimpleCityMonolane.png]]
 
 #### city_streets_polyline.png
-
 [[images/city_streets_polyline.png]]
 
 #### city_streets_lines_and_arcs.png
 Note: In this particular case it is the same as the polyline version, since all the streets are straight segments
-
 [[images/city_streets_lines_and_arcs.png]]
