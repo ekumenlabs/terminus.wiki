@@ -25,6 +25,7 @@ drwxrwxr-x 9 andres andres  4096 abr  5 15:53 ../
 Even though the previous command generated two files to describe the road network of the city (one for the RNDF format and another for monolane), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get<sup>1</sup>:
 
 - Statistics of the city being generated.
+- 2D plots of the road network layout, using both polyline geometry and lines+arcs geometry.
 - If the RNDF visualizer in this repo has been compiled (see [here](https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer)), it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
 - If [Drake](https://github.com/RobotLocomotion/drake) has been compiled in your machine and you set up the `DRAKE_DISTRO` environment variable to point to its root path, the generator will run the `yaml_to_obj` tool to create an `obj` file representing the monolane road.
 
@@ -57,14 +58,16 @@ And check the contents of the output directory:
 
 ```
 ll ./generated_worlds/
-total 8424
-drwxrwxr-x 2 andres andres    4096 abr  6 10:15 ./
-drwxrwxr-x 9 andres andres    4096 abr  5 15:53 ../
--rw-rw-r-- 1 andres andres     351 abr  6 10:14 city_monolane.mtl
--rw-rw-r-- 1 andres andres 8490019 abr  6 10:14 city_monolane.obj
--rw-rw-r-- 1 andres andres   30306 abr  6 10:14 city_monolane.yaml
--rw-rw-r-- 1 andres andres    5713 abr  6 10:14 city.rndf
--rw-rw-r-- 1 andres andres   38246 abr  6 10:14 city.svg
+total 8592
+drwxrwxr-x 2 andres andres    4096 abr 12 17:58 ./
+drwxrwxr-x 9 andres andres    4096 abr  7 09:49 ../
+-rw-rw-r-- 1 andres andres     351 abr 12 17:57 city_monolane.mtl
+-rw-rw-r-- 1 andres andres 8510923 abr 12 17:57 city_monolane.obj
+-rw-rw-r-- 1 andres andres   29359 abr 12 17:57 city_monolane.yaml
+-rw-rw-r-- 1 andres andres    5268 abr 12 17:57 city.rndf
+-rw-rw-r-- 1 andres andres   67311 abr 12 17:57 city_streets_lines_and_arcs.png
+-rw-rw-r-- 1 andres andres   67311 abr 12 17:57 city_streets_polyline.png
+-rw-rw-r-- 1 andres andres   34072 abr 12 17:57 city.svg
 ```
 
 #### city.rndf
@@ -74,3 +77,12 @@ drwxrwxr-x 9 andres andres    4096 abr  5 15:53 ../
 #### city_monolane.obj
 
 [[images/SimpleCityMonolane.png]]
+
+#### city_streets_polyline.png
+
+[[images/city_streets_polyline.png]]
+
+#### city_streets_lines_and_arcs.png
+Note: In this particular case it is the same as the polyline version, since all the streets are straight segments
+
+[[images/city_streets_lines_and_arcs.png]]
