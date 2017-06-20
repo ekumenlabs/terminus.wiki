@@ -2,6 +2,8 @@
 
 This builder takes an xml file exported from [Open Street Map](https://www.openstreetmap.org) (OSM for short) and uses it to generate the city. We are currently only using the specified road network, but in the future we plan to use the building data to add houses to the city.
 
+Note: OSM turned out to be a complex beast to manage and we are still far away of being able to deal with all the details it has. An example of this is the way we manage the lanes, by just using either one-way streets or two-way trunks. OSM has much richer data than that about road types, directions and number of lanes, however it is not always easy to decide how to map that data to our model (e.g. a highway that has three lanes and at some point a lane is removed; should we align lanes to the left or to the right?). For this reason we advise not to expect an exact mapping between OSM data and our model.
+
 Steps to generate data from OSM:
 - Go to https://www.openstreetmap.org and use the "Export" functionality to get an xml describing a portion of the globe (note: OSM xml files tend to get big quite quickly, so we suggest starting with a small portion of a city). 
 - Run the generator using the `OsmCityBuilder` and pass as parameters the location of the OSM file to use.
