@@ -7,7 +7,7 @@ Steps to generate data from PCG:
 - Copy the `mycity` and `mycity_polygons.txt` files from the `temp` dir to another location.
 - Run the generator using the `ProceduralCityBuilder` and pass as parameters the location of the PCG files to use.
 
-As a way of doing a quick preview and showing how to use the command line parameters, we have included in the repository a couple of PCG samples. Each one of these examples was created with a different growth rule to show the type of cities that PCG can generate. The following code shows how to generate a city for the organic sample:
+As a way of doing a quick preview and showing how to use the command line parameters, we have included in the repository a couple of PCG samples (see the `samples/pcg/` directory). Each one of these examples was created with a different growth rule to show the type of cities that PCG can generate. The following code shows how to generate a city for the organic sample:
 
 ```
 $ python terminus/run_generator.py --builder=ProceduralCityBuilder --parameters verticesFilename=samples/pcg/organic/mycity polygonsFilename=samples/pcg/organic/mycity_polygons.txt --debug
