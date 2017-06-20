@@ -6,7 +6,7 @@ Steps to generate data from OSM:
 - Go to https://www.openstreetmap.org and use the "Export" functionality to get an xml describing a portion of the globe (note: OSM xml files tend to get big quite quickly, so we suggest starting with a small portion of a city). 
 - Run the generator using the `OsmCityBuilder` and pass as parameters the location of the OSM file to use.
 
-As a way of doing a quick preview and showing how to use the command line parameters, we have included in the repository a couple of OSM samples (see the `samples/osm/` directory). The following code shows how to generate a city from a small part of paris:
+As a way of doing a quick preview and showing how to use the command line parameters, we have included in the repository a couple of OSM samples (see the `samples/osm/` directory). The following code shows how to generate a city from a [small part of Paris](https://www.openstreetmap.org/export#map=19/48.85279/2.32959):
 
 ```
 $ python terminus/run_generator.py --builder=OsmCityBuilder --parameters osm_map=samples/osm/small_paris.osm --debug
