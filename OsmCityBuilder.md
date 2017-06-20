@@ -29,6 +29,6 @@ drwxrwxr-x 9 andres andres    4096 jun 16 15:15 ../
 -rw-rw-r-- 1 andres andres   15958 jun 20 12:46 city.svg
 
 ```
-Below we can see a visualization of the generated RNDF file:
+Below we can see a visualization of the generated RNDF file (green arrows are plain waypoints, red are outgoing waypoints and blue are incoming waypoints):
 
 [[images/SmallParisRNDF.png]]
