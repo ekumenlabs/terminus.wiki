@@ -30,7 +30,7 @@ drwxrwxr-x 9 andres andres     4096 jun 16 15:15 ../
 -rw-rw-r-- 1 andres andres   411856 jun 20 12:11 city_streets_polyline.png
 -rw-rw-r-- 1 andres andres   201322 jun 20 12:11 city.svg
 ```
-and the road network layout should look like the following image
+and the road network layout should look like the following image (roads depicted by two parallel lines are two-way trunks):
 
 [[images/PCGOrganic.png]]
 
