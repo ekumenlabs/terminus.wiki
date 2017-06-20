@@ -13,23 +13,23 @@ Unless otherwise stated, the output files describing the city will be placed in 
 
 ```
 $ ll ./generated_worlds/
-total 64
-drwxrwxr-x 2 andres andres  4096 abr  5 17:19 ./
-drwxrwxr-x 9 andres andres  4096 abr  5 15:53 ../
--rw-rw-r-- 1 andres andres 30306 abr  5 17:19 city_monolane.yaml
--rw-rw-r-- 1 andres andres  5713 abr  5 17:19 city.rndf
+total 112
+drwxrwxr-x 2 andres andres  4096 jun 20 11:26 ./
+drwxrwxr-x 9 andres andres  4096 jun 16 15:15 ../
+-rw-rw-r-- 1 andres andres  5976 jun 20 11:26 city_gazebo_7.world
+-rw-rw-r-- 1 andres andres  1828 jun 20 11:26 city_gazebo_8.world
+-rw-rw-r-- 1 andres andres 51561 jun 20 11:26 city_monolane.yaml
+-rw-rw-r-- 1 andres andres  6572 jun 20 11:26 city.rndf
 ```
 
 ### Using the `--debug` flag ###
 
-Even though the previous command generated two files to describe the road network of the city (one for the RNDF format and another for monolane), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get<sup>1</sup>:
+Even though the previous command generated four files to describe the road network of the city (one for the RNDF format, another for monolane and two SDF versions), we still need to post-process those files to get a visual representation of them. In order to avoid that repetitive process and provide extra debug information we added a `--debug` flag that can be passed to the `run_generator` command. By doing so you will get:
 
 - Statistics of the city being generated.
 - 2D plots of the road network layout, using both polyline geometry and lines+arcs geometry.
 - If the RNDF visualizer in this repo has been compiled (see [here](https://github.com/ekumenlabs/terminus/tree/master/tools/rndf_visualizer)), it will generate an SVG file depicting the road network, showing the waypoints and the exit-entry connections.
 - If [Drake](https://github.com/RobotLocomotion/drake) has been compiled in your machine and you set up the `DRAKE_DISTRO` environment variable to point to its root path, the generator will run the `yaml_to_obj` tool to create an `obj` file representing the monolane road.
-
-[1] Please note that current `yaml_to_obj` tool has a restriction on the length of the segments that are valid and will fail for most of the generated files. See [this issue](https://github.com/RobotLocomotion/drake/issues/5745) for more information (as a workaround, you can temporarily comment [this line](https://github.com/RobotLocomotion/drake/blob/master/drake/automotive/maliput/utility/generate_obj.cc#L413))
 
 To test this out run:
 
@@ -37,20 +37,29 @@ To test this out run:
 $ python terminus/run_generator.py --builder=SimpleCityBuilder --debug
 Building city using SimpleCityBuilder
 ====================================
-Statistics for city_1
+Statistics for Simple City
 ====================================
 Roads: 12
 Intersections: 25
-Lanes: 12
-Total lane waypoints: 124
-Total lane intersections: 100
-Average lane waypoints: 10.3333333333
-Average lane intersections: 8.33333333333
-Buildings: 120
-Blocks: 24
+Lanes: 16
+Buildings: 0
+Blocks: 0
+Polyline Geometry
+  Waypoints: 136
+  Intersections: 104
+  Average waypoints: 8.5
+  Average intersections: 6.5
+Lines and Arcs Geometry
+  Waypoints: 143
+  Intersections: 111
+  Average waypoints: 8.9375
+  Average intersections: 6.9375
 ====================================
+Generating street plots
 Generating RNDF file
 Generating SVG for RNDF
+Generating Gazebo 7 SDF
+Generating Gazebo 8 SDF
 Generating monolane file
 Generating OBJ for monolane
 ```
@@ -58,16 +67,18 @@ And check the contents of the output directory:
 
 ```
 ll ./generated_worlds/
-total 8592
-drwxrwxr-x 2 andres andres    4096 abr 12 17:58 ./
-drwxrwxr-x 9 andres andres    4096 abr  7 09:49 ../
--rw-rw-r-- 1 andres andres     351 abr 12 17:57 city_monolane.mtl
--rw-rw-r-- 1 andres andres 8510923 abr 12 17:57 city_monolane.obj
--rw-rw-r-- 1 andres andres   29359 abr 12 17:57 city_monolane.yaml
--rw-rw-r-- 1 andres andres    5268 abr 12 17:57 city.rndf
--rw-rw-r-- 1 andres andres   67311 abr 12 17:57 city_streets_lines_and_arcs.png
--rw-rw-r-- 1 andres andres   67311 abr 12 17:57 city_streets_polyline.png
--rw-rw-r-- 1 andres andres   34072 abr 12 17:57 city.svg
+total 13040
+drwxrwxr-x 2 andres andres     4096 jun 20 11:31 ./
+drwxrwxr-x 9 andres andres     4096 jun 16 15:15 ../
+-rw-rw-r-- 1 andres andres     5976 jun 20 11:31 city_gazebo_7.world
+-rw-rw-r-- 1 andres andres     1828 jun 20 11:31 city_gazebo_8.world
+-rw-rw-r-- 1 andres andres      445 jun 20 11:31 city_monolane.mtl
+-rw-rw-r-- 1 andres andres 13008242 jun 20 11:31 city_monolane.obj
+-rw-rw-r-- 1 andres andres    51561 jun 20 11:31 city_monolane.yaml
+-rw-rw-r-- 1 andres andres     6572 jun 20 11:31 city.rndf
+-rw-rw-r-- 1 andres andres    68005 jun 20 11:31 city_streets_lines_and_arcs.png
+-rw-rw-r-- 1 andres andres    68064 jun 20 11:31 city_streets_polyline.png
+-rw-rw-r-- 1 andres andres    43108 jun 20 11:31 city.svg
 ```
 
 #### city.rndf
